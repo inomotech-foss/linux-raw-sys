@@ -231,6 +231,10 @@ pub mod bootparam;
 #[cfg(target_arch = "arm")]
 #[path = "arm/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "arm")]
+#[path = "arm/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "arm")]
 #[path = "arm/elf_uapi.rs"]
@@ -323,6 +327,10 @@ pub mod bootparam;
 #[cfg(target_arch = "aarch64")]
 #[path = "aarch64/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "aarch64")]
+#[path = "aarch64/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "aarch64")]
 #[path = "aarch64/elf_uapi.rs"]
@@ -415,6 +423,10 @@ pub mod bootparam;
 #[cfg(target_arch = "csky")]
 #[path = "csky/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "csky")]
+#[path = "csky/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "csky")]
 #[path = "csky/elf_uapi.rs"]
@@ -507,6 +519,10 @@ pub mod bootparam;
 #[cfg(target_arch = "hexagon")]
 #[path = "hexagon/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "hexagon")]
+#[path = "hexagon/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "hexagon")]
 #[path = "hexagon/elf_uapi.rs"]
@@ -599,6 +615,10 @@ pub mod bootparam;
 #[cfg(target_arch = "loongarch64")]
 #[path = "loongarch64/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "loongarch64")]
+#[path = "loongarch64/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "loongarch64")]
 #[path = "loongarch64/elf_uapi.rs"]
@@ -691,6 +711,10 @@ pub mod bootparam;
 #[cfg(target_arch = "m68k")]
 #[path = "m68k/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "m68k")]
+#[path = "m68k/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "m68k")]
 #[path = "m68k/elf_uapi.rs"]
@@ -783,6 +807,10 @@ pub mod bootparam;
 #[cfg(target_arch = "mips")]
 #[path = "mips/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "mips")]
+#[path = "mips/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "mips")]
 #[path = "mips/elf_uapi.rs"]
@@ -875,6 +903,10 @@ pub mod bootparam;
 #[cfg(target_arch = "mips64")]
 #[path = "mips64/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "mips64")]
+#[path = "mips64/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "mips64")]
 #[path = "mips64/elf_uapi.rs"]
@@ -967,6 +999,10 @@ pub mod bootparam;
 #[cfg(target_arch = "mips32r6")]
 #[path = "mips32r6/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "mips32r6")]
+#[path = "mips32r6/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "mips32r6")]
 #[path = "mips32r6/elf_uapi.rs"]
@@ -1059,6 +1095,10 @@ pub mod bootparam;
 #[cfg(target_arch = "mips64r6")]
 #[path = "mips64r6/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "mips64r6")]
+#[path = "mips64r6/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "mips64r6")]
 #[path = "mips64r6/elf_uapi.rs"]
@@ -1151,6 +1191,10 @@ pub mod bootparam;
 #[cfg(target_arch = "powerpc")]
 #[path = "powerpc/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "powerpc")]
+#[path = "powerpc/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "powerpc")]
 #[path = "powerpc/elf_uapi.rs"]
@@ -1243,6 +1287,10 @@ pub mod bootparam;
 #[cfg(target_arch = "powerpc64")]
 #[path = "powerpc64/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "powerpc64")]
+#[path = "powerpc64/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "powerpc64")]
 #[path = "powerpc64/elf_uapi.rs"]
@@ -1335,6 +1383,10 @@ pub mod bootparam;
 #[cfg(target_arch = "riscv32")]
 #[path = "riscv32/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "riscv32")]
+#[path = "riscv32/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "riscv32")]
 #[path = "riscv32/elf_uapi.rs"]
@@ -1427,6 +1479,10 @@ pub mod bootparam;
 #[cfg(target_arch = "riscv64")]
 #[path = "riscv64/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "riscv64")]
+#[path = "riscv64/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "riscv64")]
 #[path = "riscv64/elf_uapi.rs"]
@@ -1519,6 +1575,10 @@ pub mod bootparam;
 #[cfg(target_arch = "s390x")]
 #[path = "s390x/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "s390x")]
+#[path = "s390x/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "s390x")]
 #[path = "s390x/elf_uapi.rs"]
@@ -1611,6 +1671,10 @@ pub mod bootparam;
 #[cfg(target_arch = "sparc")]
 #[path = "sparc/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "sparc")]
+#[path = "sparc/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "sparc")]
 #[path = "sparc/elf_uapi.rs"]
@@ -1703,6 +1767,10 @@ pub mod bootparam;
 #[cfg(target_arch = "sparc64")]
 #[path = "sparc64/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "sparc64")]
+#[path = "sparc64/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "sparc64")]
 #[path = "sparc64/elf_uapi.rs"]
@@ -1795,6 +1863,10 @@ pub mod bootparam;
 #[cfg(target_arch = "x86")]
 #[path = "x86/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(target_arch = "x86")]
+#[path = "x86/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(target_arch = "x86")]
 #[path = "x86/elf_uapi.rs"]
@@ -1887,6 +1959,10 @@ pub mod bootparam;
 #[cfg(all(target_arch = "x86_64", target_pointer_width = "64"))]
 #[path = "x86_64/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(all(target_arch = "x86_64", target_pointer_width = "64"))]
+#[path = "x86_64/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(all(target_arch = "x86_64", target_pointer_width = "64"))]
 #[path = "x86_64/elf_uapi.rs"]
@@ -1979,6 +2055,10 @@ pub mod bootparam;
 #[cfg(all(target_arch = "x86_64", target_pointer_width = "32"))]
 #[path = "x32/btrfs.rs"]
 pub mod btrfs;
+#[cfg(feature = "can")]
+#[cfg(all(target_arch = "x86_64", target_pointer_width = "32"))]
+#[path = "x32/can.rs"]
+pub mod can;
 #[cfg(feature = "elf_uapi")]
 #[cfg(all(target_arch = "x86_64", target_pointer_width = "32"))]
 #[path = "x32/elf_uapi.rs"]
