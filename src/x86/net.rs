@@ -850,6 +850,70 @@ pub flags: __u32,
 }
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
+pub struct __kernel_timespec {
+pub tv_sec: __kernel_time64_t,
+pub tv_nsec: crate::ctypes::c_longlong,
+}
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct __kernel_itimerspec {
+pub it_interval: __kernel_timespec,
+pub it_value: __kernel_timespec,
+}
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct __kernel_old_timeval {
+pub tv_sec: __kernel_long_t,
+pub tv_usec: __kernel_long_t,
+}
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct __kernel_old_timespec {
+pub tv_sec: __kernel_old_time_t,
+pub tv_nsec: crate::ctypes::c_long,
+}
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct __kernel_old_itimerval {
+pub it_interval: __kernel_old_timeval,
+pub it_value: __kernel_old_timeval,
+}
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct __kernel_sock_timeval {
+pub tv_sec: __s64,
+pub tv_usec: __s64,
+}
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct sock_ee_data_rfc4884 {
+pub len: __u16,
+pub flags: __u8,
+pub reserved: __u8,
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub struct sock_extended_err {
+pub ee_errno: __u32,
+pub ee_origin: __u8,
+pub ee_type: __u8,
+pub ee_code: __u8,
+pub ee_pad: __u8,
+pub ee_info: __u32,
+pub __bindgen_anon_1: sock_extended_err__bindgen_ty_1,
+}
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct scm_timestamping {
+pub ts: [__kernel_old_timespec; 3usize],
+}
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct scm_timestamping64 {
+pub ts: [__kernel_timespec; 3usize],
+}
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
 pub struct linger {
 pub l_onoff: crate::ctypes::c_int,
 pub l_linger: crate::ctypes::c_int,
@@ -1468,6 +1532,18 @@ pub const NF_IP_LOCAL_OUT: u32 = 3;
 pub const NF_IP_POST_ROUTING: u32 = 4;
 pub const NF_IP_NUMHOOKS: u32 = 5;
 pub const SO_ORIGINAL_DST: u32 = 80;
+pub const SO_EE_ORIGIN_NONE: u32 = 0;
+pub const SO_EE_ORIGIN_LOCAL: u32 = 1;
+pub const SO_EE_ORIGIN_ICMP: u32 = 2;
+pub const SO_EE_ORIGIN_ICMP6: u32 = 3;
+pub const SO_EE_ORIGIN_TXSTATUS: u32 = 4;
+pub const SO_EE_ORIGIN_ZEROCOPY: u32 = 5;
+pub const SO_EE_ORIGIN_TXTIME: u32 = 6;
+pub const SO_EE_ORIGIN_TIMESTAMPING: u32 = 4;
+pub const SO_EE_CODE_ZEROCOPY_COPIED: u32 = 1;
+pub const SO_EE_CODE_TXTIME_INVALID_PARAM: u32 = 1;
+pub const SO_EE_CODE_TXTIME_MISSED: u32 = 2;
+pub const SO_EE_RFC4884_FLAG_INVALID: u32 = 1;
 pub const SHUT_RD: u32 = 0;
 pub const SHUT_WR: u32 = 1;
 pub const SHUT_RDWR: u32 = 2;
@@ -1789,6 +1865,10 @@ pub const SOF_TIMESTAMPING_OPT_RX_FILTER: _bindgen_ty_10 = _bindgen_ty_10::SOF_T
 pub const SOF_TIMESTAMPING_TX_COMPLETION: _bindgen_ty_10 = _bindgen_ty_10::SOF_TIMESTAMPING_TX_COMPLETION;
 pub const SOF_TIMESTAMPING_LAST: _bindgen_ty_10 = _bindgen_ty_10::SOF_TIMESTAMPING_TX_COMPLETION;
 pub const SOF_TIMESTAMPING_MASK: _bindgen_ty_10 = _bindgen_ty_10::SOF_TIMESTAMPING_MASK;
+pub const SCM_TSTAMP_SND: _bindgen_ty_11 = _bindgen_ty_11::SCM_TSTAMP_SND;
+pub const SCM_TSTAMP_SCHED: _bindgen_ty_11 = _bindgen_ty_11::SCM_TSTAMP_SCHED;
+pub const SCM_TSTAMP_ACK: _bindgen_ty_11 = _bindgen_ty_11::SCM_TSTAMP_ACK;
+pub const SCM_TSTAMP_COMPLETION: _bindgen_ty_11 = _bindgen_ty_11::SCM_TSTAMP_COMPLETION;
 #[repr(u32)]
 #[non_exhaustive]
 #[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
@@ -2211,6 +2291,15 @@ SOF_TXTIME_DEADLINE_MODE = 1,
 SOF_TXTIME_REPORT_ERRORS = 2,
 SOF_TXTIME_FLAGS_MASK = 3,
 }
+#[repr(u32)]
+#[non_exhaustive]
+#[derive(Debug, Copy, Clone, Hash, PartialEq, Eq)]
+pub enum _bindgen_ty_11 {
+SCM_TSTAMP_SND = 0,
+SCM_TSTAMP_SCHED = 1,
+SCM_TSTAMP_ACK = 2,
+SCM_TSTAMP_COMPLETION = 3,
+}
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub union __kernel_sockaddr_storage__bindgen_ty_1 {
@@ -2304,6 +2393,12 @@ pub union xt_entry_target__bindgen_ty_1 {
 pub user: xt_entry_target__bindgen_ty_1__bindgen_ty_1,
 pub kernel: xt_entry_target__bindgen_ty_1__bindgen_ty_2,
 pub target_size: __u16,
+}
+#[repr(C)]
+#[derive(Copy, Clone)]
+pub union sock_extended_err__bindgen_ty_1 {
+pub ee_data: __u32,
+pub ee_rfc4884: sock_ee_data_rfc4884,
 }
 impl<Storage> __BindgenBitfieldUnit<Storage> {
 #[inline]

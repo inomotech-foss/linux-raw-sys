@@ -19,6 +19,10 @@
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(3,7,0)
 #include <linux/net_tstamp.h>
 #endif
+// The kernel ABI of `struct scm_timestamping` uses `__kernel_old_timespec`.
+#define timespec __kernel_old_timespec
+#include <linux/errqueue.h>
+#undef timespec
 
 // Miscellaneous definitions which don't appear to be defined in Linux's public
 // headers, but which are nonetheless part of the ABI, and necessary for
